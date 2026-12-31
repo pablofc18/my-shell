@@ -1,3 +1,5 @@
+#include "exec.h"
+#include "parser.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -18,7 +20,12 @@ int main(void) {
         if (len > 0 && line[len - 1] == '\n')
             line[len - 1] = '\0';
 
-        printf("%s\n", line);
+        // execute commands
+        char *args[MAX_ARGS];
+        int n = parse_line(line, args);
+        if (n == 0)
+            continue;
+        run_command(args);
     }
 
     free(line);
