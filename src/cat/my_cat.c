@@ -73,7 +73,7 @@ int main(int argc, char *argv[]) {
         }
 
         if (res < 0) {
-            perror("mi_cat");
+            perror("my_cat");
             state = 1;
         }
     }

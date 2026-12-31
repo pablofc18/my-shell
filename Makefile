@@ -1,17 +1,17 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -g -fsanitize=address -MMD -MP
 
-CAT_OBJ = build/cat/mi_cat.o
+CAT_OBJ = build/cat/my_cat.o
 SH_SRC  = $(wildcard src/shell/*.c)
 SH_OBJ  = $(SH_SRC:src/%.c=build/%.o)
 
-all: bin/mi_cat bin/mi_shell
+all: bin/my_cat bin/my_shell
 
-bin/mi_cat: $(CAT_OBJ)
+bin/my_cat: $(CAT_OBJ)
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $^ -o $@
 
-bin/mi_shell: $(SH_OBJ)
+bin/my_shell: $(SH_OBJ)
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $^ -o $@
 
