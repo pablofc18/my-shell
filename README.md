@@ -16,6 +16,10 @@ make                      # build everything into bin/
 make clean
 ```
 
+## Limitations
+
+- A command can have at most 63 words (command name included). Extra words are silently ignored.
+
 ## Roadmap
 
 ### Shell
