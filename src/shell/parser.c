@@ -1,4 +1,5 @@
 #include "parser.h"
+
 #include <string.h>
 
 int parse_line(char *line, char *args[MAX_ARGS]) {

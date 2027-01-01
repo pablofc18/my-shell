@@ -1,12 +1,15 @@
+#include "builtins.h"
 #include "exec.h"
 #include "parser.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 
 int main(void) {
     char *line = NULL;
     size_t size = 0;
-    while (1) {
+    int running = 1;
+    while (running) {
         printf("> ");
         fflush(stdout);
 
@@ -25,7 +28,9 @@ int main(void) {
         int n = parse_line(line, args);
         if (n == 0)
             continue;
-        run_command(args);
+
+        if (!run_builtin(args, &running))
+            run_command(args);
     }
 
     free(line);
