@@ -13,9 +13,18 @@ struct state_n {
 int copy(int fd) {
     char buf[SIZE_BUF];
     ssize_t r;
+
     while ((r = read(fd, buf, sizeof(buf))) > 0) {
-        if (write(STDOUT_FILENO, buf, r) == -1) {
-            return -1;
+        ssize_t total = 0;
+
+        while (total < r) {
+            ssize_t w = write(STDOUT_FILENO, buf + total, r - total);
+
+            if (w == -1) {
+                return -1;
+            }
+
+            total += w;
         }
     }
 
