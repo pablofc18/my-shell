@@ -25,7 +25,7 @@ make clean
 - [ ] Builtins+: `pwd`, `export`
 - [ ] Redirections: `>`, `>>`, `<`
 - [ ] Pipes: `|`
-- [ ] Signals: Ctrl+C should not kill the shell
+- [x] Signals: Ctrl+C should not kill the shell
 - [ ] Quotes and variables: `"a b"`, `$HOME`, `$?`
 
 ### Coreutils and tools
