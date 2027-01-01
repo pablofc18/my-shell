@@ -37,6 +37,3 @@ make clean
 - [ ] `grep`
 - [ ] `ps`
 
-### Project
-
-- [ ] `tests/`: compare output against the real commands
