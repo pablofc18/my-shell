@@ -11,7 +11,7 @@ Requires Linux, `gcc` and `make`.
 
 ```sh
 make                      # build everything into bin/
-./bin/my_shell            # start the shell (Ctrl+D to exit)
+./bin/my_shell            # start the shell (exit or Ctrl+D to quit)
 ./bin/my_cat -n Makefile  # print a file with line numbers
 make clean
 ```
@@ -21,7 +21,8 @@ make clean
 ### Shell
 
 - [x] Run commands with `fork` / `execvp`
-- [ ] Builtins: `cd`, `exit`, `pwd`, `export`
+- [x] Builtins: `cd`, `exit`
+- [ ] Builtins+: `pwd`, `export`
 - [ ] Redirections: `>`, `>>`, `<`
 - [ ] Pipes: `|`
 - [ ] Signals: Ctrl+C should not kill the shell
